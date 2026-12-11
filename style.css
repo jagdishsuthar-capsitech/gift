@@ -1,0 +1,291 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0, #d8b4fe);
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 550px;
+  min-height: 620px;
+  padding: 35px 22px;
+  text-align: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+
+  box-shadow: 0 20px 60px rgba(180, 70, 110, 0.2);
+  backdrop-filter: blur(15px);
+}
+
+#game,
+#message {
+  width: 100%;
+}
+
+#message {
+  display: none;
+  animation: reveal 0.8s ease;
+}
+
+.top-label {
+  display: inline-block;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: #ffe5ef;
+  color: #e84375;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  color: #e84375;
+  font-size: clamp(27px, 6vw, 38px);
+  margin-bottom: 15px;
+}
+
+.intro {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* FIXED GIFT AREA */
+.gift-area {
+  width: 220px;
+  height: 220px;
+
+  margin: 22px auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* ONLY THE EMOJI SHRINKS */
+.gift {
+  width: 180px;
+  height: 180px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 150px;
+  line-height: 1;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    font-size 0.35s ease,
+    transform 0.25s ease;
+
+  animation: bounce 1.5s infinite;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift:active {
+  transform: scale(0.8);
+}
+
+.gift.pop {
+  animation: pop 0.3s ease;
+}
+
+.hint {
+  color: #e84375;
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+.progress-box {
+  width: 85%;
+  height: 12px;
+
+  margin: 20px auto 10px;
+
+  background: #ffe0e9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+
+  background: linear-gradient(90deg, #ff5e91, #a855f7);
+
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.tap-count {
+  color: #e84375;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.small-text {
+  color: #888;
+  font-size: 15px;
+  margin-top: 15px;
+  min-height: 24px;
+}
+
+.bottom-note {
+  margin-top: 25px;
+  color: #c084a0;
+  font-size: 13px;
+}
+
+.final-emoji {
+  font-size: 90px;
+  margin: 20px 0;
+  animation: bounce 1.5s infinite;
+}
+
+#message h2 {
+  color: #e84375;
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.surprise-box {
+  padding: 20px 12px;
+  margin-top: 20px;
+  border-radius: 20px;
+  background: #fff0f5;
+}
+
+.surprise-box p {
+  color: #666;
+  line-height: 1.7;
+}
+
+.love {
+  padding: 20px;
+  margin-top: 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffe0eb, #f3e5ff);
+  color: #e84375;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.love p {
+  font-size: 16px;
+  margin-top: 10px;
+  font-weight: normal;
+}
+
+.ending {
+  margin-top: 18px;
+  color: #777;
+  line-height: 1.7;
+}
+
+button {
+  margin-top: 22px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+
+  background: linear-gradient(135deg, #ff5e91, #c084fc);
+
+  cursor: pointer;
+  box-shadow: 0 5px 15px #e9a0bd;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 20;
+  animation: fall linear forwards;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.75);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    min-height: 590px;
+    padding: 28px 15px;
+  }
+
+  .gift-area {
+    width: 220px;
+    height: 220px;
+  }
+}
